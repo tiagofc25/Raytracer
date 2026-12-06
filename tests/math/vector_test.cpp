@@ -55,3 +55,25 @@ TEST_CASE("Normalising a vector keeps its direction and gives it length 1") {
     REQUIRE(n.z() == Catch::Approx(0.0));
     REQUIRE(n.length() == Catch::Approx(1.0));
 }
+
+TEST_CASE("The cross product of x and y is z") {
+    Vector result = Vector(1, 0, 0).cross(Vector(0, 1, 0));
+
+    REQUIRE(result.x() == 0);
+    REQUIRE(result.y() == 0);
+    REQUIRE(result.z() == 1);
+}
+
+TEST_CASE("The cross product is perpendicular to both vectors") {
+    // (2*6 - 3*5, 3*4 - 1*6, 1*5 - 2*4) = (-3, 6, -3)
+    Vector v1(1, 2, 3);
+    Vector v2(4, 5, 6);
+
+    Vector result = v1.cross(v2);
+
+    REQUIRE(result.x() == -3);
+    REQUIRE(result.y() == 6);
+    REQUIRE(result.z() == -3);
+    REQUIRE(result.dot(v1) == 0);
+    REQUIRE(result.dot(v2) == 0);
+}

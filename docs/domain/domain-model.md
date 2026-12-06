@@ -8,6 +8,7 @@ classDiagram
     Scene "1" *-- "1" Light : lit by
     Shape <|-- Sphere
     Shape <|-- Plane
+    Shape <|-- Triangle
     Shape "*" --> "1" Material : has
     Material <|-- FlatShader
     Material <|-- LambertShader
@@ -18,6 +19,7 @@ classDiagram
     HitInfo --> Material
     Image "1" *-- "*" Colour : pixels
     ImageSaver <|-- PngSaver
+    ImageSaver <|-- JpegSaver
     ImageSaver ..> Image : saves
 
     class Vector {
@@ -25,7 +27,7 @@ classDiagram
         y: double
         z: double
         +, -, * (scalar)
-        dot(), length(), normalised()
+        dot(), cross(), length(), normalised()
     }
     class Ray {
         origin: Vector
@@ -41,6 +43,11 @@ classDiagram
     class Plane {
         point: Vector
         normal: Vector
+    }
+    class Triangle {
+        a: Vector
+        b: Vector
+        c: Vector
     }
     class Material {
         <<abstract>>
