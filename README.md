@@ -19,7 +19,7 @@ All the commands below are run in the container's terminal.
 make run
 ```
 
-This compiles the project and runs it. It prints `Hello, Raytracer!` and renders the m1 scene into `image.png`: a red sphere lit by the sun, on a green ground plane, with its shadow. To choose the file name: `./build/raytracer my_image.png`.
+This compiles the project and runs it. It prints `Hello, Raytracer!` and renders the scene into `image.jpg`: a red sphere and a yellow triangle lit by the sun, on a green ground plane, with shadows. To choose the file name: `./build/raytracer my_image.jpg`.
 
 ### 3. Run the tests
 
@@ -32,14 +32,14 @@ make test
 | Command      | Like…            | What it does                          |
 |--------------|------------------|---------------------------------------|
 | `make build` | `npm run build`  | Configure and compile into `build/`   |
-| `make run`   | `npm run start`  | Build, then render `image.png`       |
+| `make run`   | `npm run start`  | Build, then render `image.jpg`       |
 | `make test`  | `npm test`       | Build, then run every test with CTest |
 | `make clean` | `npm run clean`  | Delete `build/`                       |
 
 The `Makefile` only wraps these CMake commands, which you can also type yourself:
 
 ```sh
-cmake -S . -B build                          # configure (download Catch2 and LodePNG the first time)
+cmake -S . -B build                          # configure (download Catch2, LodePNG and stb the first time)
 cmake --build build                          # compile
 ./build/raytracer                            # run
 ctest --test-dir build --output-on-failure   # test
@@ -50,7 +50,7 @@ ctest --test-dir build --output-on-failure   # test
 - **CMake** describes how to build the project (which files, which libraries) and generates the real build files for each platform. It also downloads our dependencies at a pinned version.
 - **CTest** comes with CMake: it finds the tests and runs them, and reports which ones fail.
 - **Catch2** is the C++ library we write the tests with (`TEST_CASE`, `REQUIRE`). `catch_discover_tests` tells CTest about each `TEST_CASE`.
-- **LodePNG** encodes our images as PNG files.
+- **LodePNG** encodes our images as PNG files, and **stb_image_write** as JPEG files (`make run` writes a JPEG).
 
 ## Testing with TDD
 
@@ -80,14 +80,14 @@ A new test file must be added to the `tests` target in `CMakeLists.txt`. For dec
 ```
 src/
   math/       Vector
-  geometry/   Ray, HitInfo, Shape (abstract), Sphere, Plane
+  geometry/   Ray, HitInfo, Shape (abstract), Sphere, Plane, Triangle
   scene/      Scene (objects + light + sky, closest hit, shadows)
   colour/     Colour
   light/      Light (point light)
   material/   Material (strategy), FlatShader, LambertShader
   render/     Camera (pinhole: rayThroughPixel, trace, render)
   image/      Image
-  io/         ImageSaver (strategy), PngSaver
+  io/         ImageSaver (strategy), PngSaver, JpegSaver
   main.cpp
 tests/        same folders as src/
 ```
@@ -103,3 +103,4 @@ tests/        same folders as src/
 
 - m0: discovery report
 - m1 (done): project setup and a first ray tracer (a sphere lit by the sun on a ground plane)
+- m2: a new request from the client: a triangle, and JPEG output

@@ -14,6 +14,7 @@ public:
     Vector operator*(double scalar) const;  // v * 2
 
     double dot(const Vector& other) const;
+    Vector cross(const Vector& other) const;  // perpendicular to both
     double length() const;
     Vector normalised() const;
 

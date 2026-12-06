@@ -9,7 +9,7 @@ Run them inside the dev container, from the project root.
 | Command      | What it does                                   |
 |--------------|------------------------------------------------|
 | `make build` | Configure and compile into `build/`            |
-| `make run`   | Build, then render `image.png`                 |
+| `make run`   | Build, then render `image.jpg`                 |
 | `make test`  | Build, then run every test with CTest          |
 | `make clean` | Delete `build/`                                |
 
